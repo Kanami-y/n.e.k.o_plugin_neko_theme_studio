@@ -27,9 +27,22 @@
 3. 点击“应用 / 导出”下载 `.neko-theme`。
 4. 点击“打开原生主题包设置”，在原生窗口导入并激活。
 
+## 交付与发布
+
+本仓库是插件的独立源码与发布仓库，插件包不依赖主线 PR。主线 [PR #4617](https://github.com/Project-N-E-K-O/N.E.K.O/pull/4617) 仅保留为可选的内置插件集成参考，当前为草稿状态。
+
+GitHub Release 提供 `.neko-plugin` 安装包与校验和。首次发布到 N.E.K.O 插件市场前，需要先在市场上传页提交本仓库并通过首次审核；审核通过后才能使用 `neko-plugin publish neko_theme_studio` 发布后续版本。
+
 ## 开发验证
 
-在 N.E.K.O 仓库根目录：
+在本仓库根目录可运行独立测试与静态检查：
+
+```bash
+python3 -m pytest
+uvx ruff==0.15.6 check .
+```
+
+如需完整的宿主插件契约检查，在 N.E.K.O 仓库根目录运行：
 
 ```bash
 python3 -m pytest -q plugin/plugins/neko_theme_studio/tests
